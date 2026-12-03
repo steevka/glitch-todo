@@ -1,3 +1,17 @@
+# glitch-todo: restock watchers and the 5080 auto-buy
+
+The repo name is a leftover from a 2017 Glitch todo app. It now holds three things:
+
+| Part | What it does | State |
+|---|---|---|
+| `walmart-watcher.user.js` | Alert-only Walmart restock watcher (PS5 Pro) | Dormant: goal met 2026-09-28 |
+| `amazon-autobuy.user.js` | Reads Discord RTX 5080 alerts and buys on Amazon | Last changed 2026-11-16 ❓ armed or not |
+| `monitor/` | deflab `gpu-monitor` container that checked Amazon itself | Stopped 2026-11-16 (Amazon blocked it); do not restart |
+
+Tampermonkey installs from the `glitch` branch (the default branch). Agent notes: `AGENTS.md`.
+
+---
+
 # Walmart Restock Watcher
 
 A Tampermonkey userscript that watches a Walmart product page, built for the
@@ -328,10 +342,16 @@ and on Amazon pages the two test commands.
 
 ## deflab Stock Monitor (your own alerts)
 
+> **Stopped since 2026-11-16.** After the browser-mode switch, Amazon served the monitor an
+> "Access restricted: continued access by an unauthorized AI agent violates Amazon's Conditions
+> of Use" page. The container was stopped and its restart policy set to `no`. Don't restart it,
+> re-run `monitor/deploy.sh` (it force-recreates the container) or click through that page
+> unless Steve decides to, knowing this. The rest of this section describes how it worked.
+
 Instead of waiting for the Discord bot, deflab checks Amazon's **All offers** list for
 wanted 5080 listings (`monitor/asins.json`). **Currently Prime-only**
 (`WATCH_TIERS=Prime`: the plain Prime B0DTPG3B1N, the two Prime OC listings and the
-EVO, one request every 15–20 s, so each listing about every 70 s). Checking all ~20 listings 2 s apart got the home IP a captcha on
+EVO, one page every 30–45 s in browser mode, the plain Prime every other check). Checking all ~20 listings 2 s apart got the home IP a captcha on
 Amazon within 6 minutes (2026-11-16), so the full list is only safe from another IP. It uses the
 same model/seller/price rules as the userscript (it `require`s it), and pushes a match
 to Chrome on your Mac, which does the buying in your logged-in session. deflab never
