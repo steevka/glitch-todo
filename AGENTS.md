@@ -9,6 +9,7 @@ State: Walmart watcher dormant since its goal was met (2026-09-28). Monitor stop
 - Unit tests: `npm test` (all three parts; Node 18+)
 - Browser tests (Walmart watcher only): `npx playwright install chromium` once, then `npm run test:e2e`
 - Ship a userscript change: push to `glitch` (default branch; Tampermonkey auto-updates from its raw URL) and bump `@version` in the header, `VERSION` in the script, and `package.json`. Tampermonkey only updates when `@version` goes up.
+- Auto-buy browser harness (Playwright MCP) lives outside this repo: `~/github/unraid/.playwright-mcp/autobuy/` (`build.py` → `harness.js`).
 - Monitor deploy: `monitor/deploy.sh` from agent-lab (needs `ssh unraid`). Don't run it now: see Never.
 
 ## Gotchas
@@ -18,7 +19,7 @@ State: Walmart watcher dormant since its goal was met (2026-09-28). Monitor stop
 - Amazon flags the home IP fast: all ~20 listings 2 s apart → captcha in 6 min; even 3–4 raw requests/min got blocked. The Mac shares that IP, so never speed the monitor up from home.
 - Walmart page data lives in `__NEXT_DATA__` at `props.pageProps.initialData.data.product`; there's no JSON-LD (test fixtures still model JSON-LD). Condition: use `gradingLabel` / `conditionV2.groupCode`, not `conditionType` (says "New" on Open Box). Seller: match the name "Walmart"; `sellerType` is `EXTERNAL` even on Walmart-sold Restored listings. `buyBoxSuppression: true` means not buyable even if the data says in stock.
 - Amazon checkout parsing was only tested against a mock; the Resale/cart path has never run live (a real Buy Now test order worked 2026-11-16).
-- Newegg: no Newegg code exists in any repo. Its `/api/ItemBase` never showed doorbuster price or stock (the 2026-11-03 attempt missed); `/api/Add2CartV2` is signed, don't forge it.
+- Newegg: no Newegg code exists in any repo. Its `/api/ItemBase` never showed doorbuster price or stock (the 2026-11-03 attempt missed); `/api/Add2CartV2` is signed, don't forge it. If Newegg comes back: a Newegg-sold item has an empty `Seller.SellerId`/`SellerName` (marketplace sellers have IDs such as `A2W0`); the plain link `https://secure.newegg.com/Shopping/AddtoCart.aspx?Submit=ADD&ItemList=<item>` adds to the cart (on top of what's there); curl gets 403, so it only runs in Steve's signed-in Chrome.
 
 ## Never
 
